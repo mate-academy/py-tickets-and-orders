@@ -1,5 +1,4 @@
 from django.contrib.auth.models import AbstractUser
-from django.db.models import QuerySet
 
 from django.contrib.auth import get_user_model
 
@@ -36,7 +35,7 @@ def update_user(
         email: str | None = None,
         first_name: str | None = None,
         last_name: str | None = None
-):
+) -> AbstractUser:
     updated_user = get_user_model().objects.get(pk=user_id)
     if username:
         updated_user.username = username
