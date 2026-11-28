@@ -31,7 +31,7 @@ def create_order(
     return order
 
 
-def get_orders(username: str | None = None) -> QuerySet:
+def get_orders(username: str | None = None) -> QuerySet[Order]:
     if username is not None:
         return Order.objects.filter(user__username=username)
     return Order.objects.all()

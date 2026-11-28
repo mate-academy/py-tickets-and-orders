@@ -1,3 +1,5 @@
+from typing import Any
+
 from django.conf import settings
 from django.contrib.auth.models import AbstractUser
 from django.core.exceptions import ValidationError
@@ -144,6 +146,10 @@ class Ticket(models.Model):
         if errors:
             raise ValidationError(errors)
 
-    def save(self, *args, **kwargs) -> None:
+    def save(
+            self: Any,
+            *args: Any,
+            **kwargs: Any,
+    ) -> None:
         self.full_clean()
         super().save(*args, **kwargs)
