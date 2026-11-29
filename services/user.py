@@ -1,8 +1,9 @@
 from db.models import User
+from django.contrib.auth import get_user_model
 
 
 def get_user(user_id: int) -> User:
-    return User.objects.get(id=user_id)
+    return get_user_model().objects.get(id=user_id)
 
 
 def create_user(
@@ -29,7 +30,7 @@ def update_user(
     first_name: str = None,
     last_name: str = None,
 ) -> User:
-    user = User.objects.get(id=user_id)
+    user = get_user(user_id=user_id)
 
     fields = {
         "username": username,
