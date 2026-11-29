@@ -14,11 +14,11 @@ def create_user(
         username=username,
         password=password
     )
-    if email:
+    if email is not None:
         new_user.email = email
-    if first_name:
+    if first_name is not None:
         new_user.first_name = first_name
-    if last_name:
+    if last_name is not None:
         new_user.last_name = last_name
     new_user.save()
     return new_user
@@ -36,16 +36,16 @@ def update_user(
         first_name: str | None = None,
         last_name: str | None = None
 ) -> AbstractUser:
-    updated_user = get_user_model().objects.get(pk=user_id)
-    if username:
+    updated_user = get_user(user_id)
+    if username is not None:
         updated_user.username = username
-    if password:
+    if password is not None:
         updated_user.set_password(password)
-    if email:
+    if email is not None:
         updated_user.email = email
-    if first_name:
+    if first_name is not None:
         updated_user.first_name = first_name
-    if last_name:
+    if last_name is not None:
         updated_user.last_name = last_name
     updated_user.save()
     return updated_user
