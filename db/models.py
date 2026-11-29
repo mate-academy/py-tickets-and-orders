@@ -71,7 +71,7 @@ class Ticket(models.Model):
     movie_session = models.ForeignKey(MovieSession, on_delete=models.CASCADE)
     order = models.ForeignKey(Order, on_delete=models.CASCADE)
     row = models.IntegerField()
-    seats = models.IntegerField()
+    seat = models.IntegerField()
 
     class Meta:
         constraints = [
@@ -103,8 +103,10 @@ class Ticket(models.Model):
 
     def __str__(self) -> str:
         session = self.movie_session
-        return (f"{session.movie.title} {session.show_time}"
-                f"(row: {self.row}, seat: {self.seat})")
+        return (
+            f"{session.movie.title} {session.show_time} "
+            f"(row: {self.row}, seat: {self.seat})"
+        )
 
 
 class User(AbstractUser):
