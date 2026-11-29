@@ -1,7 +1,9 @@
 from db.models import User
 
 
-def create_user(username: str, password: str, email: str | None = None,
+def create_user(username: str,
+                password: str,
+                email: str | None = None,
                 first_name: str | None = None,
                 last_name: str | None = None) -> User:
     return User.objects.create_user(username=username, password=password,
