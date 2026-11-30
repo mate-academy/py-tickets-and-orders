@@ -54,7 +54,7 @@ class Migration(migrations.Migration):
         ),
         migrations.AddIndex(
             model_name="movie",
-            index=models.Index(fields=["title"]),
+            index=models.Index(fields=["title"], name="movie_title_idx"),
         ),
         migrations.AddConstraint(
             model_name="ticket",

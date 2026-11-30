@@ -26,7 +26,7 @@ class Movie(models.Model):
     genres = models.ManyToManyField(to=Genre, related_name="movies")
 
     class Meta:
-        indexes = [models.Index(fields=["title"])]
+        indexes = [models.Index(fields=["title"], name="movie_title_idx")]
 
     def __str__(self) -> str:
         return self.title
