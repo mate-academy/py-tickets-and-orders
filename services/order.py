@@ -20,6 +20,11 @@ def create_order(
         created_at = (
             date if isinstance(date, datetime) else parse_datetime(date)
         )
+        if created_at is None and isinstance(date, str):
+            try:
+                created_at = datetime.strptime(date, "%Y-%m-%d %H:%M")
+            except ValueError:
+                pass
         if created_at is None:
             raise ValueError("date must be a valid datetime")
         Order.objects.filter(pk=order.pk).update(created_at=created_at)

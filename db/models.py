@@ -124,6 +124,10 @@ class Ticket(models.Model):
         if errors:
             raise ValidationError(errors)
 
-    def save(self, *args, **kwargs) -> None:
+    def save(
+        self,
+        *args,
+        **kwargs,
+    ) -> None:
         self.full_clean()
         super().save(*args, **kwargs)
