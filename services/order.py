@@ -17,7 +17,9 @@ def create_order(
     user = get_user_model().objects.get(username=username)
     order = Order.objects.create(user=user)
     if date is not None:
-        created_at = date if isinstance(date, datetime) else parse_datetime(date)
+        created_at = (
+            date if isinstance(date, datetime) else parse_datetime(date)
+        )
         if created_at is None:
             raise ValueError("date must be a valid datetime")
         Order.objects.filter(pk=order.pk).update(created_at=created_at)
