@@ -25,6 +25,9 @@ class Movie(models.Model):
     actors = models.ManyToManyField(to=Actor, related_name="movies")
     genres = models.ManyToManyField(to=Genre, related_name="movies")
 
+    class Meta:
+        indexes = [models.Index(fields=["title"])]
+
     def __str__(self) -> str:
         return self.title
 
@@ -123,6 +126,13 @@ class Ticket(models.Model):
         if errors:
             raise ValidationError(errors)
 
-    def save(self, *args, **kwargs) -> None:
+    def save(
+        self,
+        *args,
+        **kwargs
+    ) -> None:
         self.full_clean()
-        super().save(*args, **kwargs)
+        super().save(
+            *args,
+            **kwargs,
+        )
