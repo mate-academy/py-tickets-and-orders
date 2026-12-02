@@ -12,7 +12,10 @@ def create_user(
     first_name: str | None = None,
     last_name: str | None = None,
 ) -> AbstractUser:
-    user = User.objects.create_user(username=username, password=password)
+    user = get_user_model().objects.create_user(
+        username=username,
+        password=password
+    )
     updated = False
 
     if email is not None:
@@ -31,7 +34,7 @@ def create_user(
 
 
 def get_user(user_id: int) -> AbstractUser:
-    return User.objects.get(pk=user_id)
+    return get_user_model().objects.get(pk=user_id)
 
 
 def update_user(
