@@ -13,15 +13,18 @@ def create_user(
     last_name: str | None = None,
 ) -> AbstractUser:
     user = User.objects.create_user(username=username, password=password)
+    updated = False
 
     if email is not None:
         user.email = email
+        updated = True
     if first_name is not None:
         user.first_name = first_name
+        updated = True
     if last_name is not None:
         user.last_name = last_name
-
-    if any(field is not None for field in (email, first_name, last_name)):
+        updated = True
+    if updated:
         user.save()
 
     return user

@@ -27,28 +27,28 @@ def _parse_order_date(date: datetime | str) -> datetime:
     return parsed_date
 
 
+@transaction.atomic
 def create_order(
     tickets: list[dict[str, int]],
     username: str,
     date: datetime | str | None = None,
 ) -> Order:
-    with transaction.atomic():
-        user = User.objects.get(username=username)
-        order = Order.objects.create(user=user)
+    user = User.objects.get(username=username)
+    order = Order.objects.create(user=user)
 
-        if date is not None:
-            order.created_at = _parse_order_date(date)
-            order.save(update_fields=["created_at"])
+    if date is not None:
+        order.created_at = _parse_order_date(date)
+        order.save(update_fields=["created_at"])
 
-        for ticket_data in tickets:
-            Ticket.objects.create(
-                order=order,
-                movie_session_id=ticket_data["movie_session"],
-                row=ticket_data["row"],
-                seat=ticket_data["seat"],
-            )
+    for ticket_data in tickets:
+        Ticket.objects.create(
+            order=order,
+            movie_session_id=ticket_data["movie_session"],
+            row=ticket_data["row"],
+            seat=ticket_data["seat"],
+        )
 
-        return order
+    return order
 
 
 def get_orders(username: str | None = None) -> QuerySet[Order]:

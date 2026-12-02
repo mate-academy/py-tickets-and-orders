@@ -26,6 +26,7 @@ def get_movie_by_id(movie_id: int) -> Movie:
     return Movie.objects.get(id=movie_id)
 
 
+@transaction.atomic
 def create_movie(
     movie_title: str,
     movie_description: str,
@@ -42,17 +43,12 @@ def create_movie(
         if actors_ids is not None
         else None
     )
-
-    with transaction.atomic():
-        movie = Movie.objects.create(
-            title=movie_title,
-            description=movie_description,
-        )
-
-        if parsed_genres_ids is not None:
-            movie.genres.set(parsed_genres_ids)
-
-        if parsed_actors_ids is not None:
-            movie.actors.set(parsed_actors_ids)
-
-        return movie
+    movie = Movie.objects.create(
+        title=movie_title,
+        description=movie_description,
+    )
+    if parsed_genres_ids is not None:
+        movie.genres.set(parsed_genres_ids)
+    if parsed_actors_ids is not None:
+        movie.actors.set(parsed_actors_ids)
+    return movie
