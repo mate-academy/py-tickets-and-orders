@@ -1,8 +1,9 @@
-from django.contrib.auth.models import AbstractUser
-from django.db import models
 from typing import Any
-import settings
+
+from django.conf import settings
+from django.contrib.auth.models import AbstractUser
 from django.core.exceptions import ValidationError
+from django.db import models
 
 
 class Genre(models.Model):
@@ -127,7 +128,11 @@ class Ticket(models.Model):
         if errors:
             raise ValidationError(errors)
 
-    def save(self, *args: Any, **kwargs: Any) -> None:
+    def save(
+            self,
+            *args: Any,
+            **kwargs: Any
+    ) -> None:
         self.full_clean()
         super().save(*args, **kwargs)
 
