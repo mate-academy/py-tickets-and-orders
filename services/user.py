@@ -44,12 +44,12 @@ def update_user(
 
     if password:
         user.set_password(password)
-    if username:
+    if username is not None:
         user.username = username
-    if email:
+    if email is not None:
         user.email = email
-    if first_name:
+    if first_name is not None:
         user.first_name = first_name
-    if last_name:
+    if last_name is not None:
         user.last_name = last_name
     user.save()
