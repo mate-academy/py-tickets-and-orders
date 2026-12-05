@@ -42,7 +42,7 @@ def update_user(
 ) -> None:
     user = get_user(user_id)
 
-    if password:
+    if password is not None:
         user.set_password(password)
     if username is not None:
         user.username = username
