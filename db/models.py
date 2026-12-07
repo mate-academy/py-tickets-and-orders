@@ -34,8 +34,6 @@ class Movie(models.Model):
             models.Index(fields=["title"]),
         ]
 
-        ordering = ["title"]
-
 
 class CinemaHall(models.Model):
     name = models.CharField(max_length=255)
@@ -72,9 +70,9 @@ class Order(models.Model):
     )
     def __str__(self) -> str:
         return str(self.created_at)
+
     class Meta:
         ordering = ["-created_at"]
-
 
 class Ticket(models.Model):
     movie_session = models.ForeignKey(
@@ -109,7 +107,6 @@ class Ticket(models.Model):
         self.full_clean()  # Call clean() before saving
         super().save(*args, **kwargs)   
 
-
     class Meta:
         constraints = [
             models.UniqueConstraint(
@@ -124,7 +121,6 @@ class Ticket(models.Model):
             f"{self.movie_session.show_time} "
             f"(row: {self.row}, seat: {self.seat})"
         )
-
 
 
 class User(AbstractUser):
