@@ -12,14 +12,32 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name='Ticket',
             fields=[
-                ('id', models.AutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+                ('id', models.AutoField(
+                    auto_created=True,
+                    primary_key=True,
+                    serialize=False,
+                    verbose_name='ID',
+                )),
                 ('row', models.IntegerField()),
                 ('seat', models.IntegerField()),
-                ('movie_session', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='tickets', to='db.moviesession')),
-                ('order', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='tickets', to='db.order')),
+                ('movie_session', models.ForeignKey(
+                    on_delete=django.db.models.deletion.CASCADE,
+                    related_name='tickets',
+                    to='db.moviesession',
+                )),
+                ('order', models.ForeignKey(
+                    on_delete=django.db.models.deletion.CASCADE,
+                    related_name='tickets',
+                    to='db.order',
+                )),
             ],
             options={
-                'constraints': [models.UniqueConstraint(fields=('row', 'seat', 'movie_session'), name='unique_ticket_row_seat_movie_session')],
+                'constraints': [
+                    models.UniqueConstraint(
+                        fields=('row', 'seat', 'movie_session'),
+                        name='unique_ticket_row_seat_movie_session',
+                    ),
+                ],
             },
         ),
     ]
