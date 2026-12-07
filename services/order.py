@@ -1,5 +1,6 @@
 from django.contrib.auth import get_user_model
 from django.db import transaction
+from django.db.models import QuerySet
 
 from db.models import Order, Ticket
 
@@ -26,3 +27,12 @@ def create_order(
         )
 
     return order
+
+
+def get_orders(username: str = None) -> QuerySet:
+    queryset = Order.objects.all()
+
+    if username is not None:
+        queryset = queryset.filter(user__username=username)
+
+    return queryset
