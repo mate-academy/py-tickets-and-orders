@@ -11,6 +11,9 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='movie',
             name='title',
-            field=models.CharField(db_index=True, max_length=255),
+            field=models.CharField(
+                db_index=True,
+                max_length=255
+            ),
         ),
     ]
