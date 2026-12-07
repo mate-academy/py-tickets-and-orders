@@ -18,7 +18,9 @@ def create_user(
         if value is not None
     }
     return get_user_model().objects.create_user(
-        username=username, password=password, **extra_fields
+        username=username,
+        password=password,
+        **extra_fields
     )
 
 

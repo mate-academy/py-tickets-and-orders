@@ -17,6 +17,7 @@ def create_order(
     if date is not None:
         order.created_at = date
         order.save()
+        order.save()
 
     for ticket in tickets:
         Ticket.objects.create(
@@ -29,7 +30,7 @@ def create_order(
     return order
 
 
-def get_orders(username: str = None) -> QuerySet:
+def get_orders(username: str = None) -> QuerySet[Order]:
     queryset = Order.objects.all()
 
     if username is not None:
