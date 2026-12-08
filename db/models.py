@@ -110,17 +110,27 @@ class Ticket(models.Model):
         cinema_hall = self.movie_session.cinema_hall
 
         if not 1 <= self.row <= cinema_hall.rows:
-            raise ValidationError({
-                "row": "row number must be in available range: "
-                       f"(1, rows): (1, {cinema_hall.rows})"
-            })
+            raise ValidationError(
+                {
+                    "row": "row number must be in available range: "
+                    f"(1, rows): (1, {cinema_hall.rows})"
+                }
+            )
 
         if not 1 <= self.seat <= cinema_hall.seats_in_row:
-            raise ValidationError({
-                "seat": "seat number must be in available range: "
+            raise ValidationError(
+                {
+                    "seat": (
+                        "seat number must be in available range: "
                         f"(1, seats_in_row): (1, {cinema_hall.seats_in_row})"
-            })
+                    )
+                }
+            )
 
-    def save(self, *args, **kwargs) -> None:
+    def save(
+            self,
+            *args,
+            **kwargs
+    ) -> None:
         self.full_clean()
         super().save(*args, **kwargs)

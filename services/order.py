@@ -12,17 +12,20 @@ User = get_user_model()
 
 @transaction.atomic
 def create_order(
-        tickets: list[dict],
-        username: str,
-        date: datetime | None = None
+    tickets: list[dict],
+    username: str,
+    date: datetime | str | None = None,
 ) -> Order:
     user = User.objects.get(username=username)
+
+    if isinstance(date, str):
+        date = datetime.strptime(date, "%Y-%m-%d %H:%M")
 
     order = Order.objects.create(user=user)
 
     if date is not None:
-        order.created_at = date
-        order.save(update_fields=["created_at"])
+        Order.objects.filter(pk=order.pk).update(created_at=date)
+        order.refresh_from_db()
 
     for ticket in tickets:
         Ticket.objects.create(
@@ -35,7 +38,9 @@ def create_order(
     return order
 
 
-def get_orders(username: str | None = None) -> QuerySet[Order]:
+def get_orders(
+        username: str | None = None
+) -> QuerySet[Order]:
     orders = Order.objects.all()
 
     if username:
