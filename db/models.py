@@ -52,24 +52,38 @@ class MovieSession(models.Model):
         to=CinemaHall, on_delete=models.CASCADE, related_name="movie_sessions"
     )
     movie = models.ForeignKey(
-        to=Movie, on_delete=models.CASCADE, related_name="movie_sessions"
+        to=Movie,
+        on_delete=models.CASCADE,
+        related_name="movie_sessions"
     )
 
     def __str__(self) -> str:
-        return f"{self.movie.title} {str(self.show_time)}"
+        return f"{self.movie.title} {self.show_time}"
 
 
 class Order(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="orders")
 
     def __str__(self) -> str:
         return f"{self.created_at}"
 
+    class Meta:
+        ordering = ["-created_at"]
+
 
 class Ticket(models.Model):
-    movie_session = models.ForeignKey(MovieSession, on_delete=models.CASCADE)
-    order = models.ForeignKey(Order, on_delete=models.CASCADE)
+    movie_session = models.ForeignKey(
+        MovieSession,
+        on_delete=models.CASCADE,
+        related_name="tickets")
+    order = models.ForeignKey(
+        Order,
+        on_delete=models.CASCADE,
+        related_name="tickets")
     row = models.IntegerField()
     seat = models.IntegerField()
 
@@ -80,14 +94,15 @@ class Ticket(models.Model):
                 name="unique_ticket_seat_per_session",
             )
         ]
+
     def clean(self) -> None:
         hall = self.movie_session.cinema_hall
-        if self.row > hall.rows:
+        if not (1 <= self.row <= hall.rows):
             raise ValidationError(
                 {"row": f"row number must be in available range: "
                         f"(1, rows): (1, {hall.rows})"}
             )
-        if self.seat > hall.seats_in_row:
+        if not (1 <= self.seat <= hall.seats_in_row):
            raise ValidationError(
                {"seat": f"seat number must be in available range: "
                         f"(1, seats_in_row):(1, {hall.seats_in_row})"}
@@ -98,7 +113,9 @@ class Ticket(models.Model):
         super().save(*args, **kwargs)
 
     def __str__(self) -> str:
-        return f"{self.movie_session.title} {self.order.created_at} ({self.row} {self.seat})"
+        return (f"{self.movie_session.title} "
+                f"{self.order.created_at} "
+                f"({self.row} {self.seat})")
 
 
 class User(AbstractUser):

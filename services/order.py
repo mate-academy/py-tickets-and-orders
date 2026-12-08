@@ -1,11 +1,12 @@
 from django.contrib.auth import get_user_model
 from django.db import transaction
+from django.db.models import QuerySet
 
 from db.models import Order, Ticket
 
 
 @transaction.atomic
-def create_order(tickets: list[dict], username: str, date: str | None):
+def create_order(tickets: list[dict], username: str, date: str = None) -> Order:
     user = get_user_model().objects.get(username=username)
     order = Order.objects.create(user=user)
 
@@ -22,3 +23,12 @@ def create_order(tickets: list[dict], username: str, date: str | None):
         )
 
     return order
+
+
+def get_orders(username: str = None) -> QuerySet[Order]:
+    orders = Order.objects.all()
+
+    if username is not None:
+        orders = orders.filter(user__username=username)
+
+    return orders
