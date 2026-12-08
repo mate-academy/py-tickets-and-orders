@@ -9,7 +9,7 @@ def create_user(
         email: str | None = None,
         first_name: str | None = None,
         last_name: str | None = None
-) -> None:
+) -> User:
     return User.objects.create_user(
         username=username,
         password=password,
@@ -32,7 +32,7 @@ def update_user(
         last_name: str | None = None,
 ) -> None:
 
-    user = User.objects.get(id=user_id)
+    user = get_user(user_id)
 
     if username is not None:
         user.username = username
