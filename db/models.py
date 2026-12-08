@@ -105,16 +105,17 @@ class Ticket(models.Model):
         if not (1 <= self.seat <= hall.seats_in_row):
             raise ValidationError(
                 {"seat": f"seat number must be in available range: "
-                         f"(1, seats_in_row):(1, {hall.seats_in_row})"})
+                         f"(1, seats_in_row): (1, {hall.seats_in_row})"})
 
     def save(self, *args, **kwargs) -> None:
         self.full_clean()
         super().save(*args, **kwargs)
 
     def __str__(self) -> str:
-        return (f"{self.movie_session.title} "
-                f"{self.order.created_at} "
-                f"({self.row} {self.seat})")
+        return (
+            f"{self.movie_session} "
+            f"(row: {self.row}, seat: {self.seat})"
+        )
 
 
 class User(AbstractUser):
