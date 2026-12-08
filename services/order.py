@@ -1,6 +1,7 @@
 from django.contrib.auth import get_user_model
 from django.db import transaction
 from django.utils.dateparse import parse_datetime
+from django.db.models import QuerySet
 
 from db.models import MovieSession, Order, Ticket
 
@@ -35,8 +36,8 @@ def create_order(
     return order
 
 
-def get_orders(username: str | None = None) -> list[Order]:
+def get_orders(username: str | None = None) -> QuerySet[Order]:
+    queryset = Order.objects.all()
     if username is not None:
-        user = User.objects.get(username=username)
-        return list(Order.objects.filter(user=user).order_by("-created_at"))
-    return list(Order.objects.all().order_by("-created_at"))
+        queryset = queryset.filter(user__username=username)
+    return queryset
