@@ -12,11 +12,14 @@ def create_order(
     date: str = None,
 ) -> None:
     user = get_user_model().objects.get(username=username)
-    order = Order.objects.create(user=user)
 
     if date:
-        order.created_at = date
-        order.save()
+        order = Order.objects.create(
+            user=user,
+            created_at=date,
+        )
+    else:
+        order = Order.objects.create(user=user)
 
     for ticket in tickets:
         Ticket.objects.create(
@@ -27,7 +30,7 @@ def create_order(
         )
 
 
-def get_orders(username: str = None) -> QuerySet:
+def get_orders(username: str = None) -> QuerySet[Order]:
     queryset = Order.objects.all()
 
     if username:
