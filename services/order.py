@@ -15,7 +15,7 @@ def create_order(
     order = Order.objects.create(user=user)
     if date is not None:
         Order.objects.filter(id=order.id).update(created_at=date)
-
+        order.created_at = date
     for ticket in tickets:
         Ticket.objects.create(
             row=ticket.get("row"),
