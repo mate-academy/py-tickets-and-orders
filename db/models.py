@@ -98,7 +98,7 @@ class Ticket(models.Model):
         )
 
     def clean(self) -> None:
-        if self.row > self.movie_session.cinema_hall.rows:
+        if self.row > self.movie_session.cinema_hall.rows or self.row < 1:
             raise ValidationError({
                 "row": [
                     "row number must be in available range: (1, rows): (1, {})"
@@ -107,7 +107,8 @@ class Ticket(models.Model):
                     )
                 ]
             })
-        if self.seat > self.movie_session.cinema_hall.seats_in_row:
+        if (self.seat > self.movie_session.cinema_hall.seats_in_row
+                or self.seat < 1):
             raise ValidationError({
                 "seat": [
                     "seat number must be in available range:"

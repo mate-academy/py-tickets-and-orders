@@ -34,7 +34,7 @@ def update_user(
     kwargs = locals()
     kwargs.pop("user_id")
     kwargs.pop("password")
-    user = get_user_model().objects.get(id=user_id)
+    user = get_user(user_id)
     for field, value in kwargs.items():
         if value is not None:
             setattr(user, field, value)
