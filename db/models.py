@@ -1,3 +1,6 @@
+from django.conf import settings
+from django.contrib.auth.models import AbstractUser
+from django.core.exceptions import ValidationError
 from django.db import models
 
 
@@ -25,6 +28,11 @@ class Movie(models.Model):
     def __str__(self) -> str:
         return self.title
 
+    class Meta:
+        indexes = [
+            models.Index(fields=["title"]),
+        ]
+
 
 class CinemaHall(models.Model):
     name = models.CharField(max_length=255)
@@ -50,3 +58,79 @@ class MovieSession(models.Model):
 
     def __str__(self) -> str:
         return f"{self.movie.title} {str(self.show_time)}"
+
+
+class User(AbstractUser):
+    pass
+
+
+class Order(models.Model):
+    created_at = models.DateTimeField(auto_now_add=True)
+    user = models.ForeignKey(
+        to=settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="orders"
+    )
+
+    def __str__(self) -> str:
+        return self.created_at.strftime("%Y-%m-%d %H:%M:%S")
+
+    class Meta:
+        ordering = ["-created_at"]
+
+
+class Ticket(models.Model):
+    row = models.IntegerField()
+    seat = models.IntegerField()
+    order = models.ForeignKey(
+        to=Order, on_delete=models.CASCADE, related_name="tickets"
+    )
+    movie_session = models.ForeignKey(
+        to=MovieSession, on_delete=models.CASCADE, related_name="tickets"
+    )
+
+    def __str__(self) -> str:
+        return "{} {} (row: {}, seat: {})".format(
+            self.movie_session.movie.title,
+            self.movie_session.show_time,
+            self.row,
+            self.seat,
+        )
+
+    def clean(self) -> None:
+        if self.row > self.movie_session.cinema_hall.rows or self.row < 1:
+            raise ValidationError({
+                "row": [
+                    "row number must be in available range: (1, rows): (1, {})"
+                    .format(
+                        self.movie_session.cinema_hall.rows
+                    )
+                ]
+            })
+        if (self.seat > self.movie_session.cinema_hall.seats_in_row
+                or self.seat < 1):
+            raise ValidationError({
+                "seat": [
+                    "seat number must be in available range:"
+                    + " (1, seats_in_row): (1, {})"
+                    .format(
+                        self.movie_session.cinema_hall.seats_in_row
+                    )
+                ]
+            })
+
+    def save(
+            self,
+            *args,
+            **kwargs
+    ) -> None:
+        self.full_clean()
+        super().save(*args, **kwargs)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["movie_session", "row", "seat"],
+                name="unique_ticket_seat"
+            ),
+        ]
