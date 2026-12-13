@@ -1,9 +1,10 @@
 
-from django.contrib.auth.models import AbstractUser
 from django.conf import settings
+from django.contrib.auth.models import AbstractUser
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import UniqueConstraint
+from django.utils import timezone
 
 
 class Genre(models.Model):
@@ -54,12 +55,12 @@ class MovieSession(models.Model):
     cinema_hall = models.ForeignKey(
         to=CinemaHall,
         on_delete=models.CASCADE,
-        related_name="movie_sessions"
+        related_name="movie_sessions",
     )
     movie = models.ForeignKey(
         to=Movie,
         on_delete=models.CASCADE,
-        related_name="movie_sessions"
+        related_name="movie_sessions",
     )
 
     def __str__(self) -> str:
@@ -67,11 +68,11 @@ class MovieSession(models.Model):
 
 
 class Order(models.Model):
-    created_at = models.DateTimeField(auto_now_add=True)
+    created_at = models.DateTimeField(default=timezone.now)
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
-        related_name="orders"
+        related_name="orders",
     )
 
     class Meta:
@@ -85,15 +86,13 @@ class Ticket(models.Model):
     movie_session = models.ForeignKey(
         MovieSession,
         on_delete=models.CASCADE,
-        related_name="tickets"
+        related_name="tickets",
     )
-
     order = models.ForeignKey(
         Order,
         on_delete=models.CASCADE,
-        related_name="tickets"
+        related_name="tickets",
     )
-
     row = models.IntegerField()
     seat = models.IntegerField()
 
@@ -112,8 +111,8 @@ class Ticket(models.Model):
         if not 1 <= self.seat <= self.movie_session.cinema_hall.seats_in_row:
             raise ValidationError({
                 "seat": (
-                    f"seat number must be in available "
-                    f"range: (1, seats_in_row): "
+                    "seat number must be in available "
+                    "range: (1, seats_in_row): "
                     f"(1, {self.movie_session.cinema_hall.seats_in_row})"
                 )
             })
@@ -121,21 +120,21 @@ class Ticket(models.Model):
         if not 1 <= self.row <= self.movie_session.cinema_hall.rows:
             raise ValidationError({
                 "row": (
-                    f"row number must be in available "
-                    f"range: (1, rows): "
+                    "row number must be in available "
+                    "range: (1, rows): "
                     f"(1, {self.movie_session.cinema_hall.rows})"
                 )
             })
 
-    def save(self, *args, **kwargs):
+    def save(self, *args, **kwargs) -> None:
         self.full_clean()
-        return super().save(*args, **kwargs)
+        super().save(*args, **kwargs)
 
     class Meta:
         constraints = [
             UniqueConstraint(
                 fields=["movie_session", "row", "seat"],
-                name="unique_ticket"
+                name="unique_ticket",
             )
         ]
 
