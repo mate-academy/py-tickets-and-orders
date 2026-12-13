@@ -14,7 +14,7 @@ def create_user(
     user = User.objects.create_user(
         username=username,
         password=password,
-        email=email,
+        email=email or "",
         first_name=first_name or "",
         last_name=last_name or "",
     )
@@ -22,7 +22,9 @@ def create_user(
     return user
 
 
-def get_user(user_id: int) -> User:
+def get_user(
+    user_id: int,
+) -> User:
     return User.objects.get(id=user_id)
 
 

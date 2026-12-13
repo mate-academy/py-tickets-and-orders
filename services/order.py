@@ -23,14 +23,11 @@ def create_order(
             "%Y-%m-%d %H:%M",
         )
 
-        new_order = Order.objects.create(
-            user=user,
-            created_at=created_at,
-        )
+        new_order = Order.objects.create(user=user)
+        new_order.created_at = created_at
+        new_order.save(update_fields=["created_at"])
     else:
-        new_order = Order.objects.create(
-            user=user,
-        )
+        new_order = Order.objects.create(user=user)
 
     for ticket in tickets:
         movie_session = MovieSession.objects.get(
@@ -45,7 +42,9 @@ def create_order(
         )
 
 
-def get_orders(username: str = None) -> QuerySet[Order]:
+def get_orders(
+    username: str = None,
+) -> QuerySet[Order]:
     orders = Order.objects.all()
 
     if username is None:

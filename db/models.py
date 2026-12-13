@@ -67,8 +67,9 @@ class MovieSession(models.Model):
         return f"{self.movie.title} {self.show_time}"
 
 
+
 class Order(models.Model):
-    created_at = models.DateTimeField(default=timezone.now)
+    created_at = models.DateTimeField(auto_now_add=True)
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -78,8 +79,8 @@ class Order(models.Model):
     class Meta:
         ordering = ["-created_at"]
 
-    def __str__(self) -> str:
-        return self.created_at.strftime("%Y-%m-%d %H:%M:%S")
+    def __str__(self):
+        return str(self.created_at)
 
 
 class Ticket(models.Model):
