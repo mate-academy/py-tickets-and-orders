@@ -33,7 +33,7 @@ def update_user(user_id: int,
                 first_name: str | None = None,
                 last_name: str | None = None
                 ) -> AbstractUser:
-    user = get_user_model().objects.get(pk=user_id)
+    user = get_user(user_id)
     data_dict = {"username": username,
                  "email": email,
                  "first_name": first_name,
