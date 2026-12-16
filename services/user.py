@@ -1,4 +1,5 @@
-from db.models import User
+from django.contrib.auth import get_user_model
+from django.contrib.auth.models import AbstractUser
 
 
 def create_user(
@@ -7,7 +8,7 @@ def create_user(
     email: str | None = None,
     first_name: str | None = None,
     last_name: str | None = None,
-) -> User:
+) -> AbstractUser:
     extra = {}
     if email is not None:
         extra["email"] = email
@@ -15,13 +16,13 @@ def create_user(
         extra["first_name"] = first_name
     if last_name is not None:
         extra["last_name"] = last_name
-    return User.objects.create_user(
+    return get_user_model().objects.create_user(
         username=username, password=password, **extra
     )
 
 
-def get_user(user_id: int) -> User:
-    return User.objects.get(id=user_id)
+def get_user(user_id: int) -> AbstractUser:
+    return get_user_model().objects.get(id=user_id)
 
 
 def update_user(
@@ -31,17 +32,17 @@ def update_user(
     email: str | None = None,
     first_name: str | None = None,
     last_name: str | None = None,
-) -> User:
-    user = User.objects.get(id=user_id)
-    if username:
+) -> AbstractUser:
+    user = get_user(user_id)
+    if username is not None:
         user.username = username
-    if password:
+    if password is not None:
         user.set_password(password)
-    if email:
+    if email is not None:
         user.email = email
-    if first_name:
+    if first_name is not None:
         user.first_name = first_name
-    if last_name:
+    if last_name is not None:
         user.last_name = last_name
     user.save()
     return user
