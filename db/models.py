@@ -1,3 +1,6 @@
+import settings
+
+from typing import Any
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 from django.core.exceptions import ValidationError
@@ -60,7 +63,7 @@ class MovieSession(models.Model):
 class Order(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     user = models.ForeignKey(
-        to="User",
+        settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
         related_name="orders")
 
@@ -114,7 +117,11 @@ class Ticket(models.Model):
                 }
             )
 
-    def save(self, *arg, **kwargs) -> None:
+    def save(
+        self,
+        *arg: Any,
+        **kwargs: Any
+    ) -> None:
         self.full_clean()
         super().save(*arg, **kwargs)
 
