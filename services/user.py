@@ -42,9 +42,9 @@ def update_user(
     }
 
     for field, value in arguments.items():
-        if value:
+        if value is not None:
             setattr(user, field, value)
 
-    if password:
+    if password is not None:
         user.set_password(password)
     user.save()
