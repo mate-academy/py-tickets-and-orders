@@ -1,7 +1,12 @@
+from django.contrib.auth.models import AbstractUser
 from django.db import transaction
 from django.db.models import QuerySet
 
 from db.models import Movie
+
+
+class User(AbstractUser):
+    pass
 
 
 def get_movies(
