@@ -8,7 +8,7 @@ def get_movies(
     title: str | None = None,
     genres_ids: list[int] | None = None,
     actors_ids: list[int] | None = None,
-) -> QuerySet:
+) -> QuerySet[Movie]:
     queryset = Movie.objects.all()
 
     if title is not None:

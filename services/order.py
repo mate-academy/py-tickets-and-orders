@@ -17,15 +17,14 @@ def create_order(
     order = Order.objects.create(user=user)
     if date is not None:
         order.created_at = date
-    order.save()
-    Ticket.objects.bulk_create([
+        order.save()
+    for ticket in tickets:
         Ticket(
             movie_session=MovieSession.objects.get(pk=ticket["movie_session"]),
             order=order,
             row=ticket["row"],
             seat=ticket["seat"]
-        ) for ticket in tickets
-    ])
+        ).save()
     return order
 
 
