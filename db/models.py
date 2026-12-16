@@ -68,7 +68,7 @@ class Order(models.Model):
         ordering = ["-created_at"]
 
     def __str__(self) -> str:
-        return f"Order: {self.created_at.strftime('%Y-%m-%d %H:%M:%S')}"
+        return self.created_at.strftime("%Y-%m-%d %H:%M:%S")
 
 
 class Ticket(models.Model):
@@ -99,7 +99,7 @@ class Ticket(models.Model):
                 {
                     "row": [
                         f"row number must be in available range: "
-                        f"(1, {hall.rows})"
+                        f"(1, rows): (1, {hall.rows})"
                     ]
                 }
             )
@@ -109,7 +109,7 @@ class Ticket(models.Model):
                 {
                     "seat": [
                         f"seat number must be in available range: "
-                        f"(1, {hall.seats_in_row})"
+                        f"(1, seats_in_row): (1, {hall.seats_in_row})"
                     ]
                 }
             )
@@ -119,9 +119,10 @@ class Ticket(models.Model):
         super().save(*arg, **kwargs)
 
     def __str__(self) -> str:
-        return (f"Ticket: Speed "
-                f"{self.order.created_at.strftime('%Y-%m-%d %H:%M:%S')} ("
-                f"row: {self.row}, seat: {self.seat})")
+        title = self.movie_session.movie.title
+        show_time = self.movie_session.show_time.strftime("%Y-%m-%d %H:%M:%S")
+
+        return f"{title} {show_time} (row: {self.row}, seat: {self.seat})"
 
 
 class User(AbstractUser):
