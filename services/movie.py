@@ -1,9 +1,14 @@
 from django.db import transaction
+from django.db.models import QuerySet
 
 from db.models import Movie
 
 
-def get_movies(genres_ids=None, actors_ids=None, title=None):
+def get_movies(
+    genres_ids: list[int] | None = None,
+    actors_ids: list[int] | None = None,
+    title: str | None = None,
+) -> QuerySet[Movie]:
     queryset = Movie.objects.all()
     if genres_ids:
         queryset = queryset.filter(genres__id__in=genres_ids)
@@ -16,8 +21,11 @@ def get_movies(genres_ids=None, actors_ids=None, title=None):
 
 @transaction.atomic
 def create_movie(
-    movie_title, movie_description, genres_ids=None, actors_ids=None
-):
+    movie_title: str,
+    movie_description: str,
+    genres_ids: list[int] | None = None,
+    actors_ids: list[int] | None = None,
+) -> Movie:
     movie = Movie.objects.create(
         title=movie_title, description=movie_description
     )
