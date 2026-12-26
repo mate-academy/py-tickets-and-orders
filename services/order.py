@@ -14,10 +14,9 @@ def create_order(
     user = get_user_model().objects.get(username=username)
     order = Order.objects.create(user=user)
 
-    # auto_now_add ignores the value on creation, so set it afterwards
     if date:
-        order.created_at = date
-        order.save(update_fields=["created_at"])
+        Order.objects.filter(id=order.id).update(created_at=date)
+        order.refresh_from_db()
 
     for ticket in tickets:
         Ticket.objects.create(
@@ -30,7 +29,7 @@ def create_order(
     return order
 
 
-def get_orders(username: str = None) -> QuerySet:
+def get_orders(username: str = None) -> QuerySet[Order]:
     queryset = Order.objects.all()
     if username:
         queryset = queryset.filter(user__username=username)
