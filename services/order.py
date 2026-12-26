@@ -17,14 +17,11 @@ def create_order(
 ) -> Order:
     user = User.objects.get(username=username)
 
-    order_data = {
-        "user": user,
-    }
+    order = Order.objects.create(user=user)
 
     if date is not None:
-        order_data["created_at"] = date
-
-    order = Order.objects.create(**order_data)
+        Order.objects.filter(id=order.id).update(created_at=date)
+        order.created_at = date
 
     for ticket in tickets:
         Ticket.objects.create(
