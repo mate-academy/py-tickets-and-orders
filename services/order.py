@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from django.contrib.auth import get_user_model
 from django.db import transaction
 from django.db.models import QuerySet
@@ -15,7 +17,8 @@ def create_order(
     order = Order.objects.create(user=user)
 
     if date:
-        Order.objects.filter(id=order.id).update(created_at=date)
+        created_at = datetime.strptime(date, "%Y-%m-%d %H:%M")
+        Order.objects.filter(id=order.id).update(created_at=created_at)
         order.refresh_from_db()
 
     for ticket in tickets:
@@ -29,7 +32,9 @@ def create_order(
     return order
 
 
-def get_orders(username: str = None) -> QuerySet[Order]:
+def get_orders(
+    username: str = None,
+) -> QuerySet[Order]:
     queryset = Order.objects.all()
     if username:
         queryset = queryset.filter(user__username=username)

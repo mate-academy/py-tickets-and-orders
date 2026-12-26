@@ -18,11 +18,17 @@ def create_user(
     return get_user_model().objects.create_user(
         username=username,
         password=password,
-        **{key: value for key, value in optional.items() if value},
+        **{
+            key: value
+            for key, value in optional.items()
+            if value is not None
+        },
     )
 
 
-def get_user(user_id: int) -> User:
+def get_user(
+    user_id: int,
+) -> User:
     return get_user_model().objects.get(id=user_id)
 
 
@@ -42,8 +48,8 @@ def update_user(
         "last_name": last_name,
     }
     for name, value in fields.items():
-        if value:
+        if value is not None:
             setattr(user, name, value)
-    if password:
+    if password is not None:
         user.set_password(password)
     user.save()
