@@ -91,24 +91,24 @@ class Ticket(models.Model):
             )
         ]
 
+    def __str__(self) -> str:
+        return f"{self.movie_session} (row: {self.row}, seat: {self.seat})"
+
     def clean(self) -> None:
         hall = self.movie_session.cinema_hall
-
-        if not 1 <= self.row <= hall.rows:
-            raise ValidationError(
-                {"row": f"Row must be in range [1, {hall.rows}]"}
-            )
-        if not 1 <= self.seat <= hall.seats_in_row:
-            raise ValidationError(
-                {"seat": f"Seat must be in range [1, {hall.seats_in_row}]"}
-            )
+        for field, limit_name in (("row", "rows"), ("seat", "seats_in_row")):
+            limit = getattr(hall, limit_name)
+            if not 1 <= getattr(self, field) <= limit:
+                raise ValidationError({
+                    field: [
+                        f"{field} number must be in available range: "
+                        f"(1, {limit_name}): (1, {limit})"
+                    ]
+                })
 
     def save(self, *args, **kwargs) -> None:
         self.full_clean()
         super().save(*args, **kwargs)
-
-    def __str__(self) -> str:
-        return f"{self.movie_session} (row: {self.row}, seat: {self.seat})"
 
 
 class User(AbstractUser):
