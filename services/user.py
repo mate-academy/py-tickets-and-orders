@@ -37,7 +37,7 @@ def update_user(
         user.username = username
     if password is not None:
         user.set_password(password)
-    if email  is not None:
+    if email is not None:
         user.email = email
     if first_name is not None:
         user.first_name = first_name
